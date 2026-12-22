@@ -591,10 +591,7 @@ class LLaVAPCEController:
 You are analyzing one low-light, potentially motion-blurred image.
 {image_layout}
 
-The image is a globally visibility-normalized diagnostic view of the original 
-low-light observation. The transform is global and monotonic. Use it only to inspect blur, 
-noise, and spatial illumination variation; do not infer the original exposure from its 
-displayed brightness.
+
 
 1. motion blur severity: choose exactly one of
    "none", "mild", "moderate", "severe", "uncertain".
