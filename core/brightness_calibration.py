@@ -591,10 +591,10 @@ class LLaVAPCEController:
 You are analyzing one low-light, potentially motion-blurred image.
 {image_layout}
 
-Your task is intentionally limited to THREE independent visual judgments.
-Do not estimate overall brightness, shadow clipping, highlight risk, whether PCE
-should run, or any PCE numerical parameter. Those quantities are measured and
-controlled by deterministic code.
+The image is a globally visibility-normalized diagnostic view of the original 
+low-light observation. The transform is global and monotonic. Use it only to inspect blur, 
+noise, and spatial illumination variation; do not infer the original exposure from its 
+displayed brightness.
 
 1. motion blur severity: choose exactly one of
    "none", "mild", "moderate", "severe", "uncertain".
@@ -625,7 +625,7 @@ Return exactly one JSON object with these keys and no other text:
 Use the exact key and category spellings shown above. Do not escape underscores:
 write "blur_level", never "blur\\_level"; write "slightly_nonuniform",
 never "slightly\\_nonuniform".
-Do not output Markdown. Do not output numerical degradation scores or PCE parameters.
+Do not output Markdown.
 {retry}
 """.strip()
 
